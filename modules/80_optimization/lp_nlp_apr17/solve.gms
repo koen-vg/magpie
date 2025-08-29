@@ -62,8 +62,14 @@ $batinclude "./modules/include.gms" nl_fix
 *' Solve statement is put twice for improved model results, 
 *' in particular for matching LHS and RHS of equations.
 
-    solve magpie USING nlp MINIMIZING vm_cost_glo;
-    if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+* Switch between cost minimization and multi-objective optimization
+    if(pm_multi_obj_mode = 0,
+      solve magpie USING nlp MINIMIZING vm_cost_glo;
+      if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+    else
+      solve magpie USING nlp MINIMIZING vm_multi_obj;
+      if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_multi_obj; );
+    );
 
 *' A second optimization makes sure that in case of a flat optimum that solution
 *' is chosen for which the difference in land changes compared to the previous
@@ -127,8 +133,14 @@ $batinclude "./modules/include.gms" nl_relax
 *' @code Finally, the linear solution is used as starting point for
 *' the nonlinear optimization of the model in its full complexity.
 
-  solve magpie USING nlp MINIMIZING vm_cost_glo;
-  if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+* Switch between cost minimization and multi-objective optimization  
+  if(pm_multi_obj_mode = 0,
+    solve magpie USING nlp MINIMIZING vm_cost_glo;
+    if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+  else
+    solve magpie USING nlp MINIMIZING vm_multi_obj;
+    if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_multi_obj; );
+  );
 
 *' @stop
 
@@ -136,8 +148,13 @@ $batinclude "./modules/include.gms" nl_relax
     if((s80_add_conopt3 = 1),
       display "Additional solve with CONOPT3!";
       option nlp = conopt3;
-      solve magpie USING nlp MINIMIZING vm_cost_glo;
-      if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+      if(pm_multi_obj_mode = 0,
+        solve magpie USING nlp MINIMIZING vm_cost_glo;
+        if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+      else
+        solve magpie USING nlp MINIMIZING vm_multi_obj;
+        if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_multi_obj; );
+      );
       option nlp = conopt4;
     );
 
@@ -146,8 +163,13 @@ $batinclude "./modules/include.gms" nl_relax
       display "WARNING: Modelstat 13 | Retry solve with CONOPT4 increasing largest allowable value";
       option nlp = conopt4;
       magpie.optfile = 2
-      solve magpie USING nlp MINIMIZING vm_cost_glo;
-      if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+      if(pm_multi_obj_mode = 0,
+        solve magpie USING nlp MINIMIZING vm_cost_glo;
+        if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+      else
+        solve magpie USING nlp MINIMIZING vm_multi_obj;
+        if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_multi_obj; );
+      );
       magpie.optfile   = s80_optfile ;
     );
 
@@ -155,8 +177,13 @@ $batinclude "./modules/include.gms" nl_relax
     if ((magpie.modelstat = 13),
       display "WARNING: Modelstat 13 | retry with CONOPT3!";
       option nlp = conopt3;
-      solve magpie USING nlp MINIMIZING vm_cost_glo;
-      if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+      if(pm_multi_obj_mode = 0,
+        solve magpie USING nlp MINIMIZING vm_cost_glo;
+        if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+      else
+        solve magpie USING nlp MINIMIZING vm_multi_obj;
+        if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_multi_obj; );
+      );
       option nlp = conopt4;
     );
 
@@ -186,8 +213,13 @@ magpie.trylinear = 1;
 
 $batinclude "./modules/include.gms" nl_fix
 
-solve magpie USING nlp MINIMIZING vm_cost_glo;
-if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+if(pm_multi_obj_mode = 0,
+  solve magpie USING nlp MINIMIZING vm_cost_glo;
+  if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_cost_glo; );
+else
+  solve magpie USING nlp MINIMIZING vm_multi_obj;
+  if(s80_secondsolve = 1, solve magpie USING nlp MINIMIZING vm_multi_obj; );
+);
 
 $batinclude "./modules/include.gms" nl_release
 

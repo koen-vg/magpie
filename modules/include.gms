@@ -55,6 +55,7 @@ $include "./modules/70_livestock/module.gms"
 $include "./modules/71_disagg_lvst/module.gms"
 $include "./modules/73_timber/module.gms"
 $include "./modules/80_optimization/module.gms"
+$include "./modules/85_multi_obj/module.gms"
 *######################## R SECTION END (MODULES) ##############################
 $offrecurse
 *** EOF include.gms ***

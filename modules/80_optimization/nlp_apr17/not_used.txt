@@ -1,2 +1,4 @@
 name,type,reason
 vm_landdiff,input,questionnaire
+vm_multi_obj,input,multi-objective optimization not available in this realization
+pm_multi_obj_mode,input,multi-objective optimization not available in this realization
